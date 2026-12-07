@@ -3,6 +3,7 @@
 from fastapi import FastAPI ,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from routes.auth_routes import router
+from wokers import asgi
 
 
 # ------------------------------ CORSMiddleware  ------------------------------------------#
@@ -19,4 +20,5 @@ app.add_middleware(
 # ------------------------------ server start  ------------------------------------------#
 app.include_router(router)
 
+Default = asgi.entrypoint(app)
 
